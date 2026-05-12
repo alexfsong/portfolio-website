@@ -47,7 +47,7 @@ export const siteProfile: SiteProfile = {
   meta: {
     siteTitle: 'Alex Song — Portfolio',
     description: 'Portfolio, projects, and writing by Alex Song.',
-    canonicalOrigin: 'https://portfolio.example.com',
+    canonicalOrigin: 'https://portfolio.195-201-99-206.sslip.io',
   },
 };
 

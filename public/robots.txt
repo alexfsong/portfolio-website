@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio.example.com/sitemap-index.xml
+Sitemap: https://portfolio.195-201-99-206.sslip.io/sitemap-index.xml

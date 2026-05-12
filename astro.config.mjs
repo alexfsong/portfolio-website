@@ -3,7 +3,7 @@ import mdx from '@astrojs/mdx';
 // import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://portfolio.example.com',
+  site: 'https://portfolio.195-201-99-206.sslip.io',
   output: 'static',
   trailingSlash: 'always',
   build: {
