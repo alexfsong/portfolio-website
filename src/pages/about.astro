@@ -1,0 +1,44 @@
+---
+import Page from '../layouts/Page.astro';
+import { siteProfile } from '../data/site.ts';
+---
+
+<Page title="About" description={`About ${siteProfile.name}.`}>
+  <h1>About</h1>
+
+  <section aria-labelledby="bio-heading">
+    <h2 id="bio-heading">Bio</h2>
+    <p>{siteProfile.bio}</p>
+  </section>
+
+  <section aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Skills</h2>
+    <ul class="skills">
+      {siteProfile.skills.map((s) => <li>{s}</li>)}
+    </ul>
+  </section>
+
+  <section aria-labelledby="background-heading">
+    <h2 id="background-heading">Background</h2>
+    <p>{siteProfile.background}</p>
+  </section>
+</Page>
+
+<style>
+  .skills {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .skills li {
+    font-size: var(--fs-sm);
+    background: var(--c-code-bg);
+    padding: var(--sp-1) var(--sp-3);
+    border-radius: var(--r-sm);
+    color: var(--c-fg);
+  }
+</style>

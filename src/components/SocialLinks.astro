@@ -1,0 +1,26 @@
+---
+import { siteProfile } from '../data/site.ts';
+---
+
+<ul class="social-links" aria-label="Social profiles">
+  {
+    siteProfile.socials.map((s) => (
+      <li>
+        <a href={s.url} target="_blank" rel="noopener noreferrer">
+          {s.platform}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .social-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+import Page from '../layouts/Page.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { siteProfile } from '../data/site.ts';
+---
+
+<Page title="Contact" description="How to reach Alex Song.">
+  <h1>Contact</h1>
+  <p>The easiest way to reach me is by email:</p>
+  <p class="contact-email"><a href={`mailto:${siteProfile.email}`}>{siteProfile.email}</a></p>
+
+  <h2>Elsewhere</h2>
+  <SocialLinks />
+</Page>
+
+<style>
+  .contact-email {
+    font-size: var(--fs-lg);
+  }
+</style>

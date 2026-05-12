@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { siteProfile } from '../data/site.ts';
+---
+
+<Base>
+  <section class="hero page">
+    <p class="hero__eyebrow">Hi, I'm</p>
+    <h1 class="hero__name">{siteProfile.name}</h1>
+    <p class="hero__pitch">{siteProfile.shortPitch}</p>
+    <div class="hero__ctas">
+      <a class="cta cta--primary" href="/projects/">See projects</a>
+      <a class="cta cta--secondary" href="/contact/">Get in touch</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: var(--sp-16);
+    padding-bottom: var(--sp-16);
+  }
+
+  .hero__eyebrow {
+    font-size: var(--fs-base);
+    color: var(--c-fg-muted);
+    margin: 0 0 var(--sp-2);
+  }
+
+  .hero__name {
+    font-size: var(--fs-4xl);
+    margin: 0 0 var(--sp-4);
+  }
+
+  .hero__pitch {
+    font-size: var(--fs-xl);
+    max-width: var(--width-prose);
+    color: var(--c-fg);
+    margin: 0 0 var(--sp-8);
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+  }
+
+  .cta {
+    display: inline-block;
+    padding: var(--sp-3) var(--sp-6);
+    border-radius: var(--r-md);
+    text-decoration: none;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+
+  .cta--primary {
+    background: var(--c-accent);
+    color: var(--c-accent-fg);
+  }
+
+  .cta--primary:hover,
+  .cta--primary:focus-visible {
+    text-decoration: none;
+    filter: brightness(1.1);
+  }
+
+  .cta--secondary {
+    background: transparent;
+    color: var(--c-fg);
+    border-color: var(--c-border);
+  }
+
+  .cta--secondary:hover,
+  .cta--secondary:focus-visible {
+    border-color: var(--c-accent);
+    color: var(--c-accent);
+    text-decoration: none;
+  }
+</style>

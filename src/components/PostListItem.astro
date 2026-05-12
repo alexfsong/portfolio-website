@@ -1,0 +1,86 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { title, date, summary, tags } = post.data;
+const iso = date.toISOString().slice(0, 10);
+const href = `/writing/${post.slug}/`;
+---
+
+<article class="post-item">
+  <h2 class="post-item__title">
+    <a href={href}>{title}</a>
+  </h2>
+  <p class="post-item__meta">
+    <time datetime={iso}>{iso}</time>
+  </p>
+  {summary && <p class="post-item__summary">{summary}</p>}
+  {
+    tags.length > 0 && (
+      <ul class="post-item__tags" aria-label="Tags">
+        {tags.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+    )
+  }
+</article>
+
+<style>
+  .post-item {
+    padding: var(--sp-6) 0;
+    border-top: 1px solid var(--c-border);
+  }
+
+  .post-item:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .post-item__title {
+    font-size: var(--fs-xl);
+    margin: 0 0 var(--sp-1);
+  }
+
+  .post-item__title a {
+    color: var(--c-fg);
+    text-decoration: none;
+  }
+
+  .post-item__title a:hover,
+  .post-item__title a:focus-visible {
+    color: var(--c-accent);
+    text-decoration: underline;
+  }
+
+  .post-item__meta {
+    color: var(--c-fg-muted);
+    font-size: var(--fs-sm);
+    margin: 0 0 var(--sp-3);
+  }
+
+  .post-item__summary {
+    margin: 0 0 var(--sp-3);
+  }
+
+  .post-item__tags {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .post-item__tags li {
+    font-size: var(--fs-xs);
+    background: var(--c-code-bg);
+    padding: 0.125rem var(--sp-2);
+    border-radius: var(--r-sm);
+    color: var(--c-fg-muted);
+  }
+</style>

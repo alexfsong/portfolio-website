@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { filterProductionProjects, sortProjects } from '../../lib/projects.ts';
+
+const all = await getCollection('projects');
+const projects = sortProjects(filterProductionProjects(all));
+---
+
+<Page title="Projects" description="A selection of projects I've built.">
+  <h1>Projects</h1>
+  {
+    projects.length === 0 ? (
+      <p class="empty-state">No projects published yet. Check back soon.</p>
+    ) : (
+      <div class="project-list">
+        {projects.map((p) => (
+          <ProjectCard project={p} />
+        ))}
+      </div>
+    )
+  }
+</Page>
+
+<style>
+  .empty-state {
+    color: var(--c-fg-muted);
+  }
+
+  .project-list {
+    margin-top: var(--sp-8);
+  }
+</style>

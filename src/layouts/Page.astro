@@ -1,0 +1,17 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const props = Astro.props;
+---
+
+<Base {...props}>
+  <div class="page">
+    <slot />
+  </div>
+</Base>

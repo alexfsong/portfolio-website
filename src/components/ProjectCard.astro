@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, tags } = project.data;
+const href = `/projects/${project.slug}/`;
+---
+
+<article class="project-card">
+  <h2 class="project-card__title">
+    <a href={href}>{title}</a>
+  </h2>
+  <p class="project-card__summary">{summary}</p>
+  {
+    tags.length > 0 && (
+      <ul class="project-card__tags" aria-label="Tags">
+        {tags.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+    )
+  }
+</article>
+
+<style>
+  .project-card {
+    padding: var(--sp-6) 0;
+    border-top: 1px solid var(--c-border);
+  }
+
+  .project-card:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .project-card__title {
+    font-size: var(--fs-xl);
+    margin: 0 0 var(--sp-2);
+  }
+
+  .project-card__title a {
+    color: var(--c-fg);
+    text-decoration: none;
+  }
+
+  .project-card__title a:hover,
+  .project-card__title a:focus-visible {
+    color: var(--c-accent);
+    text-decoration: underline;
+  }
+
+  .project-card__summary {
+    margin: 0 0 var(--sp-3);
+    color: var(--c-fg-muted);
+  }
+
+  .project-card__tags {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .project-card__tags li {
+    font-size: var(--fs-xs);
+    background: var(--c-code-bg);
+    padding: 0.125rem var(--sp-2);
+    border-radius: var(--r-sm);
+    color: var(--c-fg-muted);
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import SocialLinks from './SocialLinks.astro';
+import { siteProfile } from '../data/site.ts';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="contact-line">
+      <a href={`mailto:${siteProfile.email}`}>{siteProfile.email}</a>
+    </p>
+    <SocialLinks />
+    <p class="copyright">© {year} {siteProfile.name}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--c-border);
+    background: var(--c-bg);
+    margin-top: var(--sp-16);
+  }
+
+  .site-footer__inner {
+    max-width: var(--width-page);
+    margin: 0 auto;
+    padding: var(--sp-8) var(--sp-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    font-size: var(--fs-sm);
+    color: var(--c-fg-muted);
+  }
+
+  .contact-line {
+    margin: 0;
+  }
+
+  .copyright {
+    margin: 0;
+  }
+</style>

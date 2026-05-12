@@ -1,0 +1,41 @@
+---
+import Nav from './Nav.astro';
+import { siteProfile } from '../data/site.ts';
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-name" href="/">{siteProfile.name}</a>
+    <Nav />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--c-border);
+    background: var(--c-bg);
+  }
+
+  .site-header__inner {
+    max-width: var(--width-page);
+    margin: 0 auto;
+    padding: var(--sp-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+  }
+
+  .site-name {
+    color: var(--c-fg);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: var(--fs-lg);
+  }
+
+  .site-name:hover,
+  .site-name:focus-visible {
+    color: var(--c-accent);
+  }
+</style>

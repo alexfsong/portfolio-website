@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img">
+  <rect width="1200" height="750" fill="#0d1117"/>
+  <rect x="0" y="0" width="1200" height="80" fill="#161b22"/>
+  <circle cx="40" cy="40" r="14" fill="#58a6ff"/>
+  <rect x="80" y="32" width="140" height="16" rx="4" fill="#1f262e"/>
+  <rect x="900" y="28" width="60" height="24" rx="4" fill="#1f262e"/>
+  <rect x="970" y="28" width="60" height="24" rx="4" fill="#1f262e"/>
+  <rect x="1040" y="28" width="60" height="24" rx="4" fill="#1f262e"/>
+  <rect x="1110" y="28" width="60" height="24" rx="4" fill="#1f262e"/>
+  <text x="120" y="280" font-family="system-ui, sans-serif" font-size="84" fill="#e6edf3" font-weight="700">Alex Song</text>
+  <text x="120" y="360" font-family="system-ui, sans-serif" font-size="32" fill="#97a0aa">Software engineer building durable systems.</text>
+  <rect x="120" y="430" width="220" height="60" rx="8" fill="#58a6ff"/>
+  <text x="170" y="470" font-family="system-ui, sans-serif" font-size="22" fill="#0d1117" font-weight="600">See projects</text>
+  <rect x="360" y="430" width="220" height="60" rx="8" fill="none" stroke="#1f262e" stroke-width="2"/>
+  <text x="402" y="470" font-family="system-ui, sans-serif" font-size="22" fill="#e6edf3" font-weight="600">Get in touch</text>
+</svg>

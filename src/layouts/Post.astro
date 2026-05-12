@@ -1,0 +1,65 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  date: Date;
+  summary?: string;
+  tags?: string[];
+}
+
+const { title, date, summary, tags = [] } = Astro.props;
+const iso = date.toISOString().slice(0, 10);
+---
+
+<Base title={title} description={summary}>
+  <article class="page post">
+    <header class="post__header">
+      <h1>{title}</h1>
+      <p class="post__date">
+        <time datetime={iso}>{iso}</time>
+      </p>
+      {
+        tags.length > 0 && (
+          <ul class="post__tags" aria-label="Tags">
+            {tags.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post__header {
+    margin-bottom: var(--sp-8);
+  }
+
+  .post__date {
+    color: var(--c-fg-muted);
+    font-size: var(--fs-sm);
+    margin: 0;
+  }
+
+  .post__tags {
+    list-style: none;
+    padding: 0;
+    margin: var(--sp-3) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .post__tags li {
+    font-size: var(--fs-xs);
+    background: var(--c-code-bg);
+    padding: 0.125rem var(--sp-2);
+    border-radius: var(--r-sm);
+    color: var(--c-fg-muted);
+  }
+</style>

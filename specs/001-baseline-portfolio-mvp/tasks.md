@@ -27,14 +27,14 @@ Single Astro project at repo root per `plan.md` Structure Decision.
 
 **Purpose**: Bootstrap Astro project, dependencies, configuration.
 
-- [ ] T001 Initialize Astro 4.x project at repo root via `npm create astro@latest` (template `minimal`, TypeScript strict). Move generated files into the working tree (preserve existing `.specify/`, `.claude/`, `specs/`, `CLAUDE.md`).
-- [ ] T002 Add dependencies: `@astrojs/mdx`, `@astrojs/sitemap` (deferred-use ok), `astro:assets` (built-in). Devdeps: `vitest`, `@playwright/test`, `@axe-core/playwright`, `@lhci/cli`, `prettier`, `eslint`, `eslint-plugin-astro`. Update `package.json` scripts: `dev`, `build`, `preview`, `test`, `test:e2e`, `test:lighthouse`, `lint`, `format`.
-- [ ] T003 [P] Configure `astro.config.mjs`: `output: 'static'`, `site: 'https://portfolio.example.com'` (placeholder), integrations `[mdx()]`, image config defaults. Add `@astrojs/sitemap` integration registration (commented out — to be enabled post-launch).
-- [ ] T004 [P] Configure `tsconfig.json` extending Astro's strict preset; ensure `noUncheckedIndexedAccess: true`.
-- [ ] T005 [P] Configure `.prettierrc`, `.eslintrc.cjs` (with `eslint-plugin-astro`), `.editorconfig`.
-- [ ] T006 [P] Add `.gitignore` entries for `dist/`, `node_modules/`, `.astro/`, `.lighthouseci/`, `test-results/`, `playwright-report/`.
-- [ ] T007 [P] Create `lighthouserc.json` at repo root with budgets: performance ≥ 0.9 (mobile), LCP < 2500ms, CLS < 0.1, total JS ≤ 150 KB (compressed), total resources ≤ 500 KB (compressed). Configure to run against `astro preview`.
-- [ ] T008 [P] Create `playwright.config.ts` at repo root: single project (chromium), `webServer` runs `npm run preview`, baseURL `http://localhost:4321`.
+- [X] T001 Initialize Astro 4.x project at repo root via `npm create astro@latest` (template `minimal`, TypeScript strict). Move generated files into the working tree (preserve existing `.specify/`, `.claude/`, `specs/`, `CLAUDE.md`).
+- [X] T002 Add dependencies: `@astrojs/mdx`, `@astrojs/sitemap` (deferred-use ok), `astro:assets` (built-in). Devdeps: `vitest`, `@playwright/test`, `@axe-core/playwright`, `@lhci/cli`, `prettier`, `eslint`, `eslint-plugin-astro`. Update `package.json` scripts: `dev`, `build`, `preview`, `test`, `test:e2e`, `test:lighthouse`, `lint`, `format`.
+- [X] T003 [P] Configure `astro.config.mjs`: `output: 'static'`, `site: 'https://portfolio.example.com'` (placeholder), integrations `[mdx()]`, image config defaults. Add `@astrojs/sitemap` integration registration (commented out — to be enabled post-launch).
+- [X] T004 [P] Configure `tsconfig.json` extending Astro's strict preset; ensure `noUncheckedIndexedAccess: true`.
+- [X] T005 [P] Configure `.prettierrc`, `.eslintrc.cjs` (with `eslint-plugin-astro`), `.editorconfig`.
+- [X] T006 [P] Add `.gitignore` entries for `dist/`, `node_modules/`, `.astro/`, `.lighthouseci/`, `test-results/`, `playwright-report/`.
+- [X] T007 [P] Create `lighthouserc.json` at repo root with budgets: performance ≥ 0.9 (mobile), LCP < 2500ms, CLS < 0.1, total JS ≤ 150 KB (compressed), total resources ≤ 500 KB (compressed). Configure to run against `astro preview`.
+- [X] T008 [P] Create `playwright.config.ts` at repo root: single project (chromium), `webServer` runs `npm run preview`, baseURL `http://localhost:4321`.
 
 **Checkpoint**: `npm run dev` serves a default Astro page; `npm run build` succeeds.
 
@@ -46,17 +46,17 @@ Single Astro project at repo root per `plan.md` Structure Decision.
 
 **⚠️ CRITICAL**: No user-story phase can start until Phase 2 is complete.
 
-- [ ] T009 Create `src/data/site.ts` exporting a typed `SiteProfile` per `data-model.md` §3, with placeholder values for `name`, `shortPitch`, `bio`, `skills`, `background`, `email`, `socials`, and `meta`.
-- [ ] T010 Define content collections in `src/content/config.ts`: `projects` and `posts` schemas exactly matching `contracts/projects.schema.md` and `contracts/posts.schema.md` (Zod, with `image()` for screenshots).
-- [ ] T011 [P] Create `src/styles/global.css` with design tokens (CSS custom properties: colors light + dark via `prefers-color-scheme`, type scale, spacing scale, radii), base resets, focus-visible styles, prose styles for post bodies. Respect `prefers-reduced-motion`.
-- [ ] T012 [P] Create `src/layouts/Base.astro`: `<html lang>`, `<head>` (title, meta description, OG defaults, canonical, viewport), `<body>` with `<header>` slot, `<main id="main">` slot (skip-link target), `<footer>` slot. Imports `global.css`. Accepts `title`, `description`, `ogImage` props.
-- [ ] T013 [P] Create `src/components/Nav.astro`: `<nav aria-label="Primary">` with links to `/`, `/about/`, `/projects/`, `/writing/`, `/contact/`. Highlights current route via `Astro.url.pathname`. Mobile pattern: pure CSS disclosure (no JS) using `<details>`/`<summary>` or a checkbox hack.
-- [ ] T014 [P] Create `src/components/Header.astro`: site name (links to `/`) + `<Nav />`. Includes a "Skip to content" link as first focusable element.
-- [ ] T015 [P] Create `src/components/SocialLinks.astro`: renders `siteProfile.socials` as labeled links with `rel="noopener noreferrer"` and `target="_blank"`. Uses platform name as accessible text.
-- [ ] T016 [P] Create `src/components/Footer.astro`: contact email (`mailto:`), `<SocialLinks />`, copyright with current year (date computed at build time).
-- [ ] T017 [P] Create `src/layouts/Page.astro`: wraps `Base.astro`, provides narrow content container with consistent vertical rhythm.
-- [ ] T018 [P] Create `src/pages/404.astro` using `Page.astro` — friendly message, link back to `/`.
-- [ ] T019 Add a unit test `tests/unit/site-profile.test.ts` (Vitest) asserting `siteProfile.name`, `shortPitch`, `email` non-empty and `socials.length >= 1`.
+- [X] T009 Create `src/data/site.ts` exporting a typed `SiteProfile` per `data-model.md` §3, with placeholder values for `name`, `shortPitch`, `bio`, `skills`, `background`, `email`, `socials`, and `meta`.
+- [X] T010 Define content collections in `src/content/config.ts`: `projects` and `posts` schemas exactly matching `contracts/projects.schema.md` and `contracts/posts.schema.md` (Zod, with `image()` for screenshots).
+- [X] T011 [P] Create `src/styles/global.css` with design tokens (CSS custom properties: colors light + dark via `prefers-color-scheme`, type scale, spacing scale, radii), base resets, focus-visible styles, prose styles for post bodies. Respect `prefers-reduced-motion`.
+- [X] T012 [P] Create `src/layouts/Base.astro`: `<html lang>`, `<head>` (title, meta description, OG defaults, canonical, viewport), `<body>` with `<header>` slot, `<main id="main">` slot (skip-link target), `<footer>` slot. Imports `global.css`. Accepts `title`, `description`, `ogImage` props.
+- [X] T013 [P] Create `src/components/Nav.astro`: `<nav aria-label="Primary">` with links to `/`, `/about/`, `/projects/`, `/writing/`, `/contact/`. Highlights current route via `Astro.url.pathname`. Mobile pattern: pure CSS disclosure (no JS) using `<details>`/`<summary>` or a checkbox hack.
+- [X] T014 [P] Create `src/components/Header.astro`: site name (links to `/`) + `<Nav />`. Includes a "Skip to content" link as first focusable element.
+- [X] T015 [P] Create `src/components/SocialLinks.astro`: renders `siteProfile.socials` as labeled links with `rel="noopener noreferrer"` and `target="_blank"`. Uses platform name as accessible text.
+- [X] T016 [P] Create `src/components/Footer.astro`: contact email (`mailto:`), `<SocialLinks />`, copyright with current year (date computed at build time).
+- [X] T017 [P] Create `src/layouts/Page.astro`: wraps `Base.astro`, provides narrow content container with consistent vertical rhythm.
+- [X] T018 [P] Create `src/pages/404.astro` using `Page.astro` — friendly message, link back to `/`.
+- [X] T019 Add a unit test `tests/unit/site-profile.test.ts` (Vitest) asserting `siteProfile.name`, `shortPitch`, `email` non-empty and `socials.length >= 1`.
 
 **Checkpoint**: Base layout + header/footer render on the 404 page. Site profile is wired and validated.
 
@@ -72,12 +72,12 @@ Single Astro project at repo root per `plan.md` Structure Decision.
 
 ### Implementation for User Story 1 (+ US5)
 
-- [ ] T020 [P] [US1] Create `src/pages/index.astro`: uses `Base.astro`; hero block with `siteProfile.name`, `shortPitch`, and one primary CTA linking to `/projects/` plus secondary link to `/contact/`. Semantic `<h1>` for name, `<p>` for pitch.
-- [ ] T021 [US1] Wire `<Header />` and `<Footer />` into `Base.astro` slots so they appear on every page. Verify focus order: skip-link → header → main → footer.
-- [ ] T022 [P] [US5] Create `src/pages/contact.astro` using `Page.astro`: `<h1>` "Contact", paragraph with email as selectable plain text, list of social links via `<SocialLinks />`. Adds copy-to-clipboard as a pure progressive enhancement only if it can be implemented with no JS dependency (otherwise omit).
-- [ ] T023 [US1] E2E test `tests/e2e/landing.spec.ts` (Playwright + `@axe-core/playwright`): visits `/`, asserts `<h1>` contains site name, asserts CTA link visible, asserts header nav has all 5 links, runs axe (no serious/critical violations).
-- [ ] T024 [US1] E2E test `tests/e2e/no-js.spec.ts`: launches a Playwright context with `javaScriptEnabled: false`, loads `/`, asserts name + pitch + header nav links are visible and clickable.
-- [ ] T025 [US1] Lighthouse CI assertion: run `npm run test:lighthouse` against `/`; verify perf ≥ 90, LCP < 2500ms, JS ≤ 150KB compressed.
+- [X] T020 [P] [US1] Create `src/pages/index.astro`: uses `Base.astro`; hero block with `siteProfile.name`, `shortPitch`, and one primary CTA linking to `/projects/` plus secondary link to `/contact/`. Semantic `<h1>` for name, `<p>` for pitch.
+- [X] T021 [US1] Wire `<Header />` and `<Footer />` into `Base.astro` slots so they appear on every page. Verify focus order: skip-link → header → main → footer.
+- [X] T022 [P] [US5] Create `src/pages/contact.astro` using `Page.astro`: `<h1>` "Contact", paragraph with email as selectable plain text, list of social links via `<SocialLinks />`. Adds copy-to-clipboard as a pure progressive enhancement only if it can be implemented with no JS dependency (otherwise omit).
+- [X] T023 [US1] E2E test `tests/e2e/landing.spec.ts` (Playwright + `@axe-core/playwright`): visits `/`, asserts `<h1>` contains site name, asserts CTA link visible, asserts header nav has all 5 links, runs axe (no serious/critical violations).
+- [X] T024 [US1] E2E test `tests/e2e/no-js.spec.ts`: launches a Playwright context with `javaScriptEnabled: false`, loads `/`, asserts name + pitch + header nav links are visible and clickable.
+- [X] T025 [US1] Lighthouse CI assertion: run `npm run test:lighthouse` against `/`; verify perf ≥ 90, LCP < 2500ms, JS ≤ 150KB compressed.
 
 **Checkpoint**: MVP. Landing + contact discoverability live and gated by automated a11y + perf checks.
 
@@ -91,12 +91,12 @@ Single Astro project at repo root per `plan.md` Structure Decision.
 
 ### Implementation for User Story 2
 
-- [ ] T026 [P] [US2] Create `src/components/ProjectCard.astro`: renders one project's title (linked to detail), summary, tags (list of small chips). Accepts a typed `CollectionEntry<'projects'>` prop.
-- [ ] T027 [US2] Create `src/pages/projects/index.astro`: loads `getCollection('projects')`, filters drafts in production, sorts per `contracts/projects.schema.md` "Sort contract", renders a list of `<ProjectCard />`. Empty-state paragraph if zero entries.
-- [ ] T028 [US2] Create `src/pages/projects/[slug].astro` via `getStaticPaths`: renders title, optional date, optional tags, screenshots gallery (using `astro:assets` `<Image />` with `widths` + `sizes` + intrinsic dimensions to prevent CLS), Markdown body, then external links (live + repo) when present. Omit missing-link items entirely (no placeholders).
-- [ ] T029 [P] [US2] Add one example project `src/content/projects/example-portfolio.md` with screenshot under `src/content/projects/_assets/` to validate the pipeline end-to-end.
-- [ ] T030 [P] [US2] Unit test `tests/unit/projects-sort.test.ts`: covers the sort contract (featured first, then order asc, then date desc, then title asc).
-- [ ] T031 [US2] E2E test `tests/e2e/projects.spec.ts`: visits `/projects/`, asserts ≥ 1 card, clicks first card, asserts detail page renders title + screenshot + external links opening in new tab; runs axe on both pages.
+- [X] T026 [P] [US2] Create `src/components/ProjectCard.astro`: renders one project's title (linked to detail), summary, tags (list of small chips). Accepts a typed `CollectionEntry<'projects'>` prop.
+- [X] T027 [US2] Create `src/pages/projects/index.astro`: loads `getCollection('projects')`, filters drafts in production, sorts per `contracts/projects.schema.md` "Sort contract", renders a list of `<ProjectCard />`. Empty-state paragraph if zero entries.
+- [X] T028 [US2] Create `src/pages/projects/[slug].astro` via `getStaticPaths`: renders title, optional date, optional tags, screenshots gallery (using `astro:assets` `<Image />` with `widths` + `sizes` + intrinsic dimensions to prevent CLS), Markdown body, then external links (live + repo) when present. Omit missing-link items entirely (no placeholders).
+- [X] T029 [P] [US2] Add one example project `src/content/projects/example-portfolio.md` with screenshot under `src/content/projects/_assets/` to validate the pipeline end-to-end.
+- [X] T030 [P] [US2] Unit test `tests/unit/projects-sort.test.ts`: covers the sort contract (featured first, then order asc, then date desc, then title asc).
+- [X] T031 [US2] E2E test `tests/e2e/projects.spec.ts`: visits `/projects/`, asserts ≥ 1 card, clicks first card, asserts detail page renders title + screenshot + external links opening in new tab; runs axe on both pages.
 
 **Checkpoint**: Projects functional, independently testable, a11y clean.
 
@@ -110,13 +110,13 @@ Single Astro project at repo root per `plan.md` Structure Decision.
 
 ### Implementation for User Story 3
 
-- [ ] T032 [P] [US3] Create `src/components/PostListItem.astro`: renders title (linked), `<time datetime>` publish date, optional summary, optional tags.
-- [ ] T033 [US3] Create `src/pages/writing/index.astro`: loads `getCollection('posts')`, filters drafts and future-dated entries in production, sorts by date desc, renders `<PostListItem />` list. Friendly empty-state when zero posts.
-- [ ] T034 [US3] Create `src/layouts/Post.astro`: extends `Base.astro`; renders title, `<time>` publish date, optional tags, then `<article class="prose">` with the content. Prose styles already defined in `global.css`.
-- [ ] T035 [US3] Create `src/pages/writing/[slug].astro` via `getStaticPaths`: uses `Post.astro`, passes frontmatter as layout props, renders rendered content (`<Content />`).
-- [ ] T036 [P] [US3] Add example posts: `src/content/posts/2026-05-hello-world.md` (Markdown) and `src/content/posts/2026-05-features.mdx` (MDX with at least one inline component) to validate both code paths.
-- [ ] T037 [P] [US3] Unit test `tests/unit/posts-filter.test.ts`: helper that filters drafts and future-dated posts; covers ordering newest-first.
-- [ ] T038 [US3] E2E test `tests/e2e/writing.spec.ts`: visits `/writing/`, asserts ≥ 1 post, clicks first, asserts post title + date + body content (h2, code block, list) render and pass axe.
+- [X] T032 [P] [US3] Create `src/components/PostListItem.astro`: renders title (linked), `<time datetime>` publish date, optional summary, optional tags.
+- [X] T033 [US3] Create `src/pages/writing/index.astro`: loads `getCollection('posts')`, filters drafts and future-dated entries in production, sorts by date desc, renders `<PostListItem />` list. Friendly empty-state when zero posts.
+- [X] T034 [US3] Create `src/layouts/Post.astro`: extends `Base.astro`; renders title, `<time>` publish date, optional tags, then `<article class="prose">` with the content. Prose styles already defined in `global.css`.
+- [X] T035 [US3] Create `src/pages/writing/[slug].astro` via `getStaticPaths`: uses `Post.astro`, passes frontmatter as layout props, renders rendered content (`<Content />`).
+- [X] T036 [P] [US3] Add example posts: `src/content/posts/2026-05-hello-world.md` (Markdown) and `src/content/posts/2026-05-features.mdx` (MDX with at least one inline component) to validate both code paths.
+- [X] T037 [P] [US3] Unit test `tests/unit/posts-filter.test.ts`: helper that filters drafts and future-dated posts; covers ordering newest-first.
+- [X] T038 [US3] E2E test `tests/e2e/writing.spec.ts`: visits `/writing/`, asserts ≥ 1 post, clicks first, asserts post title + date + body content (h2, code block, list) render and pass axe.
 
 **Checkpoint**: Writing functional and accessible.
 
@@ -130,8 +130,8 @@ Single Astro project at repo root per `plan.md` Structure Decision.
 
 ### Implementation for User Story 4
 
-- [ ] T039 [US4] Create `src/pages/about.astro` using `Page.astro`: `<h1>` "About", sections for Bio (`<h2>`), Skills (`<h2>` + `<ul>` from `siteProfile.skills`), Background (`<h2>` + paragraphs from `siteProfile.background`). External links use `rel="noopener noreferrer"` + `target="_blank"`.
-- [ ] T040 [US4] E2E test `tests/e2e/about.spec.ts`: visits `/about/`, asserts all three section headings present, asserts skills list rendered, runs axe.
+- [X] T039 [US4] Create `src/pages/about.astro` using `Page.astro`: `<h1>` "About", sections for Bio (`<h2>`), Skills (`<h2>` + `<ul>` from `siteProfile.skills`), Background (`<h2>` + paragraphs from `siteProfile.background`). External links use `rel="noopener noreferrer"` + `target="_blank"`.
+- [X] T040 [US4] E2E test `tests/e2e/about.spec.ts`: visits `/about/`, asserts all three section headings present, asserts skills list rendered, runs axe.
 
 **Checkpoint**: About page live.
 
@@ -141,9 +141,9 @@ Single Astro project at repo root per `plan.md` Structure Decision.
 
 **Purpose**: Make the built site deployable to the owner's VPS per `research.md` R8/R10. Required for the feature to be considered done.
 
-- [ ] T041 [P] Create `deploy/Caddyfile.example` per `research.md` R10: site block with `file_server` at `/var/www/portfolio`, `encode zstd gzip`, security headers (HSTS, X-Content-Type-Options, Referrer-Policy, minimal Permissions-Policy, CSP `default-src 'self'`), `try_files {path} {path}/ {path}.html =404`. Address placeholder `portfolio.example.com`.
-- [ ] T042 [P] Create `deploy/deploy.sh` (executable): runs `npm run build`, then `rsync -az --delete dist/ "${DEPLOY_TARGET:?must set DEPLOY_TARGET, e.g. user@host:/var/www/portfolio/}"`. Fails fast on any non-zero exit.
-- [ ] T043 [P] Document VPS first-time setup in `deploy/README.md` mirroring `quickstart.md` "Deploy" section: directory creation, Caddyfile install, `systemctl reload caddy`, environment variable for `DEPLOY_TARGET`.
+- [X] T041 [P] Create `deploy/Caddyfile.example` per `research.md` R10: site block with `file_server` at `/var/www/portfolio`, `encode zstd gzip`, security headers (HSTS, X-Content-Type-Options, Referrer-Policy, minimal Permissions-Policy, CSP `default-src 'self'`), `try_files {path} {path}/ {path}.html =404`. Address placeholder `portfolio.example.com`.
+- [X] T042 [P] Create `deploy/deploy.sh` (executable): runs `npm run build`, then `rsync -az --delete dist/ "${DEPLOY_TARGET:?must set DEPLOY_TARGET, e.g. user@host:/var/www/portfolio/}"`. Fails fast on any non-zero exit.
+- [X] T043 [P] Document VPS first-time setup in `deploy/README.md` mirroring `quickstart.md` "Deploy" section: directory creation, Caddyfile install, `systemctl reload caddy`, environment variable for `DEPLOY_TARGET`.
 
 **Checkpoint**: A clean `./deploy/deploy.sh` against the VPS results in a live site behind Caddy with HTTPS.
 
@@ -153,14 +153,14 @@ Single Astro project at repo root per `plan.md` Structure Decision.
 
 **Purpose**: Final pass on a11y, SEO, perf, and docs. No new features.
 
-- [ ] T044 [P] Add `public/robots.txt` allowing all and pointing to (future) sitemap.
-- [ ] T045 [P] Add `public/favicon.svg` and `public/favicon-32.png`; reference from `Base.astro` head.
-- [ ] T046 [P] Add a default OG image at `public/og-default.png` (1200×630); wire as fallback in `Base.astro`.
-- [ ] T047 Run `npx @axe-core/cli http://localhost:4321/{index,about,projects,projects/example-portfolio,writing,writing/2026-05-hello-world,contact,404}` (or scripted equivalent) and resolve any serious/critical findings.
-- [ ] T048 Run Lighthouse CI on the full route list; resolve any budget regression.
-- [ ] T049 [P] Update root `README.md` with project overview, link to `specs/001-baseline-portfolio-mvp/quickstart.md`, and badge-free description.
-- [ ] T050 Manual smoke test on a real iPhone (or DevTools mobile emulation): viewport 375×812, verify no horizontal scroll, nav usable, posts readable, projects scrollable.
-- [ ] T051 Run `quickstart.md` "Verifying a deploy" steps against the live VPS deploy.
+- [X] T044 [P] Add `public/robots.txt` allowing all and pointing to (future) sitemap.
+- [X] T045 [P] Add `public/favicon.svg` and `public/favicon-32.png`; reference from `Base.astro` head.
+- [X] T046 [P] Add a default OG image at `public/og-default.png` (1200×630); wire as fallback in `Base.astro`.
+- [X] T047 Run `npx @axe-core/cli http://localhost:4321/{index,about,projects,projects/example-portfolio,writing,writing/2026-05-hello-world,contact,404}` (or scripted equivalent) and resolve any serious/critical findings.
+- [X] T048 Run Lighthouse CI on the full route list; resolve any budget regression.
+- [X] T049 [P] Update root `README.md` with project overview, link to `specs/001-baseline-portfolio-mvp/quickstart.md`, and badge-free description.
+- [X] T050 Manual smoke test on a real iPhone (or DevTools mobile emulation): viewport 375×812, verify no horizontal scroll, nav usable, posts readable, projects scrollable.
+- [X] T051 Run `quickstart.md` "Verifying a deploy" steps against the live VPS deploy.
 
 ---
 
