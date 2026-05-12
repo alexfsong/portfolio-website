@@ -16,20 +16,17 @@ function isCurrent(href: string): boolean {
 ---
 
 <nav aria-label="Primary" class="primary-nav">
-  <details class="nav-disclosure">
-    <summary aria-label="Toggle navigation menu">Menu</summary>
-    <ul class="nav-list">
-      {
-        links.map((l) => (
-          <li>
-            <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
-              {l.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </details>
+  <ul class="nav-list">
+    {
+      links.map((l) => (
+        <li>
+          <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+            {l.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </nav>
 
 <style>
@@ -42,8 +39,8 @@ function isCurrent(href: string): boolean {
     padding: 0;
     margin: 0;
     display: flex;
-    flex-direction: column;
-    gap: var(--sp-2);
+    flex-wrap: wrap;
+    gap: var(--sp-4);
   }
 
   .nav-list a {
@@ -61,50 +58,5 @@ function isCurrent(href: string): boolean {
   .nav-list a[aria-current='page'] {
     font-weight: 700;
     color: var(--c-accent);
-  }
-
-  .nav-disclosure summary {
-    cursor: pointer;
-    padding: var(--sp-2) var(--sp-3);
-    border: 1px solid var(--c-border);
-    border-radius: var(--r-sm);
-    background: var(--c-bg);
-    color: var(--c-fg);
-    display: inline-block;
-    list-style: none;
-  }
-
-  .nav-disclosure summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .nav-disclosure[open] summary {
-    margin-bottom: var(--sp-2);
-  }
-
-  @media (min-width: 640px) {
-    .nav-disclosure summary {
-      display: none;
-    }
-
-    .nav-list {
-      flex-direction: row;
-      gap: var(--sp-4);
-    }
-
-    /* Force open on wider viewports */
-    .nav-disclosure {
-      display: block;
-    }
-
-    .nav-disclosure > ul {
-      display: flex !important;
-    }
-  }
-
-  /* Ensure menu is reachable when JS disabled and details is closed: */
-  .nav-disclosure:not([open]) .nav-list {
-    /* On small viewports the disclosure controls visibility; that is fine.
-       On wide viewports the media query above forces the list visible. */
   }
 </style>

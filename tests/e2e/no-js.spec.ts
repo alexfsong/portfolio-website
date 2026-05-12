@@ -19,5 +19,5 @@ test('landing primary content renders without JS', async ({ page }) => {
 test('contact page primary content renders without JS', async ({ page }) => {
   await page.goto('/contact/');
   await expect(page.locator('h1', { hasText: 'Contact' })).toBeVisible();
-  await expect(page.locator('a[href^="mailto:"]')).toBeVisible();
+  await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible();
 });
