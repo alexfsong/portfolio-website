@@ -21,24 +21,10 @@ export interface SiteProfile {
 export const siteProfile: SiteProfile = {
   name: 'Alex Song',
   shortPitch:
-    'Software engineer building durable systems and writing about the trade-offs along the way.',
-  bio:
-    'I build software for a living and design systems for fun. My work spans backend platforms, ' +
-    'developer tools, and the occasional weekend frontend. I care about clarity, longevity, and the ' +
-    'craft of writing things down so future-me (and future-someone-else) can pick them up cleanly.',
-  skills: [
-    'TypeScript',
-    'Go',
-    'Python',
-    'Distributed systems',
-    'Developer tooling',
-    'Static site engineering',
-    'Technical writing',
-  ],
-  background:
-    'Previously: a mix of platform engineering and product engineering roles at startups and ' +
-    'mid-size companies. Currently: building, writing, and tinkering. Always: reading more than I ' +
-    'ship.',
+    'Building tools that make complex systems easier to understand, explore, and leverage',
+  bio: '[PLACEHOLDER — not currently displayed on site]',
+  skills: ['Go', 'Python', 'GraphQL', 'AWS', 'Docker', 'Distributed systems', 'Developer tooling'],
+  background: '[PLACEHOLDER — not currently displayed on site]',
   email: 'alexfsong@gmail.com',
   socials: [
     { platform: 'GitHub', url: 'https://github.com/alexfsong' },

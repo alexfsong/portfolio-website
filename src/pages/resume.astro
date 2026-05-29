@@ -1,0 +1,187 @@
+---
+import Page from '../layouts/Page.astro';
+import { siteProfile } from '../data/site.ts';
+---
+
+<Page title="Resume" description={`Resume of ${siteProfile.name} — software engineer.`}>
+  <div class="resume-header">
+    <h1>Resume</h1>
+    <a href="/resume.pdf" download class="btn-download">Download PDF</a>
+  </div>
+
+  <p class="intro">
+    Software engineer focused on backend platforms and developer tooling. Looking for roles where
+    craft and systems thinking matter. References and full work history available on request.
+  </p>
+
+  <section aria-labelledby="experience-heading">
+    <h2 id="experience-heading">Experience</h2>
+
+    <article class="role">
+      <div class="role-meta">
+        <strong>Senior Software Engineer</strong>
+        <span class="company">Acme Corp</span>
+        <time>2022 – Present</time>
+      </div>
+      <ul>
+        <li>Led platform team responsible for internal developer tooling used by 50+ engineers.</li>
+        <li>Reduced average CI time by 40% through parallel test sharding and smarter caching.</li>
+        <li>Designed and shipped a self-serve secrets manager replacing manual ops tickets.</li>
+      </ul>
+    </article>
+
+    <article class="role">
+      <div class="role-meta">
+        <strong>Software Engineer</strong>
+        <span class="company">Placeholder Inc</span>
+        <time>2019 – 2022</time>
+      </div>
+      <ul>
+        <li>Built and maintained core API services handling thousands of requests per second.</li>
+        <li>Migrated legacy monolith to service-oriented architecture with zero downtime.</li>
+        <li>Mentored two junior engineers through onboarding and their first production incidents.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Skills</h2>
+    <ul class="skills">
+      {siteProfile.skills.map((s) => <li>{s}</li>)}
+    </ul>
+  </section>
+
+  <section aria-labelledby="education-heading">
+    <h2 id="education-heading">Education</h2>
+    <article class="role">
+      <div class="role-meta">
+        <strong>B.S. Computer Science</strong>
+        <span class="company">State University</span>
+        <time>2015 – 2019</time>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Projects</h2>
+    <p>
+      Selected work lives at <a href="/projects/">alexfsong.dev/projects</a> — includes open-source
+      tooling, side projects, and case studies with technical write-ups.
+    </p>
+  </section>
+
+  <section aria-labelledby="embed-heading" class="embed-section">
+    <h2 id="embed-heading">Embedded View</h2>
+    <p class="embed-note">
+      Replace <code>public/resume.pdf</code> with your actual PDF to enable the embedded viewer.
+    </p>
+    <iframe
+      src="/resume.pdf"
+      title="Resume PDF"
+      class="resume-embed"
+      aria-label="Embedded resume PDF"
+    ></iframe>
+  </section>
+</Page>
+
+<style>
+  .resume-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-4);
+  }
+
+  .resume-header h1 {
+    margin: 0;
+  }
+
+  .btn-download {
+    display: inline-block;
+    padding: var(--sp-2) var(--sp-4);
+    background: var(--c-accent);
+    color: var(--c-bg);
+    text-decoration: none;
+    border-radius: var(--r-sm);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+
+  .btn-download:hover,
+  .btn-download:focus-visible {
+    opacity: 0.85;
+  }
+
+  .intro {
+    font-size: var(--fs-lg);
+    color: var(--c-fg-muted);
+    margin-bottom: var(--sp-6);
+  }
+
+  .role {
+    margin-bottom: var(--sp-6);
+  }
+
+  .role-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-4);
+    align-items: baseline;
+    margin-bottom: var(--sp-2);
+  }
+
+  .company {
+    color: var(--c-fg-muted);
+  }
+
+  .role-meta time {
+    font-size: var(--fs-sm);
+    color: var(--c-fg-muted);
+    margin-left: auto;
+  }
+
+  .role ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .role li {
+    margin-bottom: var(--sp-1);
+  }
+
+  .skills {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .skills li {
+    font-size: var(--fs-sm);
+    background: var(--c-code-bg);
+    padding: var(--sp-1) var(--sp-3);
+    border-radius: var(--r-sm);
+    color: var(--c-fg);
+  }
+
+  .embed-section {
+    margin-top: var(--sp-8);
+  }
+
+  .embed-note {
+    font-size: var(--fs-sm);
+    color: var(--c-fg-muted);
+    margin-bottom: var(--sp-3);
+  }
+
+  .resume-embed {
+    width: 100%;
+    height: 800px;
+    border: 1px solid var(--c-border, #e0e0e0);
+    border-radius: var(--r-sm);
+  }
+</style>

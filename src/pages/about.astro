@@ -3,28 +3,78 @@ import Page from '../layouts/Page.astro';
 import { siteProfile } from '../data/site.ts';
 ---
 
-<Page title="About" description={`About ${siteProfile.name}.`}>
+<Page title="About" description={`About ${siteProfile.name} — software engineer.`}>
   <h1>About</h1>
 
-  <section aria-labelledby="bio-heading">
-    <h2 id="bio-heading">Bio</h2>
-    <p>{siteProfile.bio}</p>
+  <!-- EDIT: Opening paragraph — establish your intellectual identity. Answer "what problems do you care about and how do you think?" NOT a resume summary. ~3–4 sentences. -->
+  <section aria-labelledby="intro-heading" class="intro-section">
+    <p>
+      I’m a software engineer interested in how people understand, navigate, and build on top of complex systems. My work has focused on platform engineering, developer tooling, and automation,
+      especially where backend orchestration and thoughtful abstractions reduce friction for developers and end users
+      </br>
+      </br>
+      I’m particularly drawn to problems involving knowledge transfer, workflow design, and reducing the cognitive overhead of large codebases.
+    </p>
   </section>
 
-  <section aria-labelledby="skills-heading">
-    <h2 id="skills-heading">Skills</h2>
-    <ul class="skills">
-      {siteProfile.skills.map((s) => <li>{s}</li>)}
+  <!-- EDIT: "How I Think" section — your real differentiator. 2–4 sentences on your intellectual style: systems thinking, tradeoffs, abstractions, cognition, etc. -->
+  <section aria-labelledby="thinking-heading">
+    <h2 id="thinking-heading">How I Think</h2>
+    <p>
+      I try to approach problems holistically by understanding constraints, incentives, and long-term maintenance costs before optimizing for implementation details. I’m especially interested in designing abstractions that remain extensible as systems evolve, while still
+       enabling fast iteration and practical execution.
+
+      Recently, I’ve become increasingly interested in the intersection of deterministic systems and probabilistic AI workflows: how developer tools can use LLMs to accelerate understanding and execution without sacrificing trust, transparency, or control.
+    </p>
+  </section>
+
+  <!-- EDIT: "Currently Exploring" bullets — forward-looking, gives the page living energy. Edit these to match what you're actually thinking about right now. -->
+  <section aria-labelledby="exploring-heading">
+    <h2 id="exploring-heading">Currently Exploring</h2>
+    <ul class="explore-list">
+      <li>Grounded AI-assisted developer workflows with persistent, operationalized context</li>
+      <li>Workflow-as-code systems</li>
+      <li>Reducing the gap between machine-accessible knowledge and human understanding</li>
+      <li>The organizational and social effects of uneven AI adoption and proficiency</li>
     </ul>
   </section>
 
+  <!-- EDIT: Background — short, practitioner-first. 2–4 sentences max. School mentioned once, briefly. No autobiography. -->
   <section aria-labelledby="background-heading">
     <h2 id="background-heading">Background</h2>
-    <p>{siteProfile.background}</p>
+    <p>
+    I currently work as a software engineer at Capital One, where I’ve worked on internal
+    developer tooling, GraphQL platform infrastructure, orchestration systems, and automation workflows. I studied Computer Science
+    and Mathematics at the University of Virginia, where I also worked as a teaching assistant and volunteered with
+    local high school students on technical problem-solving in math, computer science, and statistics.
+    </p>
+  </section>
+
+  <!-- EDIT: Outside interests — optional. Keep to 1–2 items max. Only include if authentic and concise. Delete section entirely if it doesn't feel right. -->
+  <section aria-labelledby="outside-heading">
+    <h2 id="outside-heading">Other Interests</h2>
+    <p>
+      <!-- [Replace with 1–2 genuine interests. Examples that fit the tone: Brazilian jiu-jitsu, chess, running, cooking, language learning. Or delete this section.] -->
+      Outside of software, I enjoy Brazilian jiu-jitsu, empirically driven cooking (Mike Satinover-inspired),
+      and exploring how people learn new skills both inside and outside technology.
+    </p>
   </section>
 </Page>
 
 <style>
+  .intro-section p {
+    font-size: var(--fs-lg);
+  }
+
+  .explore-list {
+    padding-left: 1.25rem;
+    margin: 0;
+  }
+
+  .explore-list li {
+    margin-bottom: var(--sp-2);
+  }
+
   .skills {
     list-style: none;
     padding: 0;
