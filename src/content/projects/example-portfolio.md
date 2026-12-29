@@ -6,7 +6,7 @@ repoUrl: https://github.com/alexfsong/portfolio-website
 screenshots:
   - src: ./_assets/portfolio-home.svg
     alt: Landing page mockup showing the hero with name, pitch, and primary navigation.
-order: 1
+order: 3
 date: 2026-05-11
 featured: true
 ---
