@@ -2,7 +2,6 @@
 title: Portfolio Website
 summary: Static portfolio built with Astro, deployed to a self-hosted VPS behind Caddy.
 tags: [astro, typescript, static-site]
-liveUrl: https://portfolio.example.com
 repoUrl: https://github.com/alexfsong/portfolio-website
 screenshots:
   - src: ./_assets/portfolio-home.svg
